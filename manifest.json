@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "UPSC SIMU Plus",
-  "version": "15.1",
-  "description": "Optimizare registru (Modern UI, Turbo Import CSV, Lipire Excel, Absențe Rapide Inline, Dark Mode 2.0, Statistici). Creat de Vadim Repeșco.",
+  "version": "16.0",
+  "description": "Optimizare SIMU UPSC (Interfață Registre pe Cicluri & Pin, Temă Albastru UPSC, Mod Compact, Ascundere Date Trecute, Auto-scroll Azi, Turbo Import CSV, Absențe a/b/m, Dark Mode 2.0). Creat de Vadim Repeșco.",
   "author": "Vadim Repeșco",
   "icons": {
     "16": "icon16.png",

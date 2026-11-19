@@ -1,7 +1,7 @@
 :root {
-            --upsc-primary: #4f46e5;
-            --upsc-primary-hover: #4338ca;
-            --upsc-primary-light: #eef2ff;
+            --upsc-primary: #004080;
+            --upsc-primary-hover: #003366;
+            --upsc-primary-light: #eff6ff;
             --upsc-border-subtle: #e2e8f0;
             --upsc-shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
             --upsc-shadow-md: 0 4px 14px -2px rgba(15,23,42,0.08), 0 2px 6px -2px rgba(15,23,42,0.04);
@@ -87,16 +87,16 @@
             box-shadow: 4px 0 12px rgba(0,0,0,0.04) !important;
         }
         #eregister table.table-sm thead tr.register-notes-header th.p-2 > div[style*="width"] { 
-            font-weight: 800 !important; font-size: 13.5px !important; color: #4f46e5 !important; line-height: 1.35 !important; 
+            font-weight: 800 !important; font-size: 13.5px !important; color: #004080 !important; line-height: 1.35 !important; 
         }
 
         /* Buton Adăugare Eveniment / Oră */
         div[data-target="#addEventModal"] {
-            background: linear-gradient(135deg, #4f46e5, #3b82f6) !important; width: 34px !important; height: 34px !important; 
+            background: linear-gradient(135deg, #004080, #3b82f6) !important; width: 34px !important; height: 34px !important; 
             border-radius: 50% !important; display: flex !important; align-items: center !important; justify-content: center !important; 
-            box-shadow: 0 3px 10px rgba(79, 70, 229, 0.4) !important; transition: all 0.2s ease !important; cursor: pointer !important;
+            box-shadow: 0 3px 10px rgba(0, 64, 128, 0.4) !important; transition: all 0.2s ease !important; cursor: pointer !important;
         }
-        div[data-target="#addEventModal"]:hover { transform: scale(1.12); box-shadow: 0 5px 14px rgba(79, 70, 229, 0.5) !important; }
+        div[data-target="#addEventModal"]:hover { transform: scale(1.12); box-shadow: 0 5px 14px rgba(0, 64, 128, 0.5) !important; }
         div[data-target="#addEventModal"] img { filter: brightness(0) invert(1) !important; width: 16px !important; height: 16px !important; }
 
         /* Coloanele de Date din Antet */
@@ -107,7 +107,7 @@
         #eregister table.table-sm thead tr.register-notes-header th:not(.p-2):not(:nth-last-child(-n+7)):hover,
         #eregister table.table-sm thead tr.register-notes-header th.hovered-col,
         #eregister table.table-sm thead tr.register-notes-header th.focused-col { 
-            background: #eef2ff !important; color: #4f46e5 !important; border-bottom-color: #4f46e5 !important; 
+            background: #eff6ff !important; color: #004080 !important; border-bottom-color: #004080 !important; 
         }
 
         /* Badge-uri Tip Oră: Curs (C), Seminar (S), Examen (E) */
@@ -159,22 +159,22 @@
             transform-origin: left center !important;
         }
         #eregister table.table-sm tbody tr:hover th.text-left { background-color: #f8fafc !important; }
-        #eregister table.table-sm tbody tr:hover th.text-left .user-avatar { border-color: #4f46e5 !important; transform: scale(1.08); }
-        #eregister table.table-sm tbody tr:hover th.text-left span.text-dark { color: #4f46e5 !important; }
+        #eregister table.table-sm tbody tr:hover th.text-left .user-avatar { border-color: #004080 !important; transform: scale(1.08); }
+        #eregister table.table-sm tbody tr:hover th.text-left span.text-dark { color: #004080 !important; }
 
         /* Evidențiere puternică la Focus pe rând + mărire nume student */
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody tr.focused-row th.text-left { 
-            background-color: #e0e7ff !important; 
-            border-left: 5px solid #4f46e5 !important; 
-            box-shadow: 4px 0 14px rgba(79, 70, 229, 0.18) !important; 
+            background-color: #dbeafe !important; 
+            border-left: 5px solid #004080 !important; 
+            box-shadow: 4px 0 14px rgba(0, 64, 128, 0.18) !important; 
         }
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody tr.focused-row th.text-left .user-avatar { 
-            border-color: #4f46e5 !important; 
+            border-color: #004080 !important; 
             transform: scale(1.18); 
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35) !important; 
+            box-shadow: 0 4px 12px rgba(0, 64, 128, 0.35) !important; 
         }
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody tr.focused-row th.text-left span.text-dark { 
-            color: #3730a3 !important; 
+            color: #002b56 !important; 
             font-size: 15.5px !important; 
             font-weight: 800 !important; 
             transform: scale(1.06) translateX(4px); 
@@ -183,8 +183,8 @@
         /* 4. RÂNDURI ȘI CELULE TABEL */
         #eregister table.table-sm tbody tr { border-bottom: 1px solid #f1f5f9 !important; transition: background-color 0.15s ease !important; }
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody tr:hover { background-color: #f8fafc !important; }
-        body:not(.upsc-dark-mode) #eregister table.table-sm tbody tr.focused-row { background-color: #e0e7ff !important; }
-        body:not(.upsc-dark-mode) #eregister table.table-sm tbody tr.focused-row td { background-color: #eef2ff !important; }
+        body:not(.upsc-dark-mode) #eregister table.table-sm tbody tr.focused-row { background-color: #dbeafe !important; }
+        body:not(.upsc-dark-mode) #eregister table.table-sm tbody tr.focused-row td { background-color: #eff6ff !important; }
 
         #eregister table.table-sm tbody td { 
             padding: 4px 2px !important; vertical-align: middle !important; border: none !important; 
@@ -196,7 +196,7 @@
         body:not(.upsc-dark-mode) .col-hover { background-color: #f8fafc !important; transition: background-color 0.1s; }
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody td.hovered-col,
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody td.col-hover { background-color: #f1f5f9 !important; }
-        body:not(.upsc-dark-mode) #eregister table.table-sm tbody td.focused-col { background-color: #eef2ff !important; }
+        body:not(.upsc-dark-mode) #eregister table.table-sm tbody td.focused-col { background-color: #eff6ff !important; }
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody tr.focused-row td.focused-col { background-color: #dbeafe !important; }
 
         /* 5. CĂSUȚE NOTE ȘI EVALUĂRI (Toate input-urile din tabel) */
@@ -226,8 +226,8 @@
         }
 
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody td input:focus {
-            background-color: #ffffff !important; border: 2.5px solid #4f46e5 !important; 
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.22), 0 4px 12px rgba(79, 70, 229, 0.18) !important; 
+            background-color: #ffffff !important; border: 2.5px solid #004080 !important; 
+            box-shadow: 0 0 0 4px rgba(0, 64, 128, 0.22), 0 4px 12px rgba(0, 64, 128, 0.18) !important; 
             transform: scale(1.18); z-index: 100 !important; position: relative;
         }
 
@@ -300,18 +300,18 @@
             padding: 8px 3px !important; vertical-align: middle !important;
         }
         #eregister table.table-sm thead tr.register-notes-header th:nth-last-child(7) {
-            border-left: 2.5px solid #6366f1 !important;
+            border-left: 2.5px solid #0056b3 !important;
             box-shadow: -6px 0 10px -4px rgba(15, 23, 42, 0.08) !important;
         }
         #eregister table.table-sm thead tr.register-notes-header th:nth-last-child(1) {
-            background: #eef2ff !important; color: #4338ca !important; border-left: 2px solid #6366f1 !important;
+            background: #eff6ff !important; color: #003366 !important; border-left: 2px solid #0056b3 !important;
         }
 
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody td:nth-last-child(-n+7) {
             background-color: #ffffff !important; border-left: 1px solid #f1f5f9 !important;
         }
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody td:nth-last-child(7) { 
-            border-left: 2.5px solid #6366f1 !important; 
+            border-left: 2.5px solid #0056b3 !important; 
             box-shadow: -6px 0 10px -4px rgba(15, 23, 42, 0.08) !important;
         }
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody td:nth-last-child(7) input { 
@@ -320,11 +320,11 @@
 
         /* Nota Semestrială Finală (Ultima Coloană) */
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody td:nth-last-child(1) { 
-            background-color: #f8faff !important; border-left: 2px solid #6366f1 !important; 
+            background-color: #f8faff !important; border-left: 2px solid #0056b3 !important; 
         }
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody td:nth-last-child(1) input { 
-            background-color: #eef2ff !important; border: 2px solid #818cf8 !important; color: #4338ca !important; 
-            font-size: 15px !important; font-weight: 900 !important; box-shadow: 0 2px 6px rgba(99, 102, 241, 0.2) !important; 
+            background-color: #eff6ff !important; border: 2px solid #60a5fa !important; color: #003366 !important; 
+            font-size: 15px !important; font-weight: 900 !important; box-shadow: 0 2px 6px rgba(0, 86, 179, 0.2) !important; 
         }
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody td:nth-last-child(1) input[style*="color:red"],
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody td:nth-last-child(1) input[style*="color: red"] { 
@@ -334,6 +334,8 @@
 
         body.hide-extra-cols #eregister th:nth-last-child(-n+7), 
         body.hide-extra-cols #eregister td:nth-last-child(-n+7) { display: none !important; }
+        body.upsc-hide-past-cols #eregister th[data-col-time="past"],
+        body.upsc-hide-past-cols #eregister td[data-col-time="past"] { display: none !important; }
 
         /* 6.1 COLOANE ORE TRECUTE (PÂNĂ LA ZIUA DE AZI) ȘI ZIUA CURENTĂ (LIGHT MODE) */
         body:not(.upsc-dark-mode) #eregister table.table-sm thead tr.register-notes-header th.col-past {
@@ -373,7 +375,7 @@
         /* Badge "AZI" */
         .badge-today {
             display: inline-block !important;
-            background: linear-gradient(135deg, #4f46e5, #3b82f6) !important;
+            background: linear-gradient(135deg, #004080, #3b82f6) !important;
             color: #ffffff !important;
             font-size: 10px !important;
             font-weight: 800 !important;
@@ -381,7 +383,7 @@
             border-radius: 9999px !important;
             margin-top: 3px !important;
             letter-spacing: 0.5px !important;
-            box-shadow: 0 1px 4px rgba(79, 70, 229, 0.3) !important;
+            box-shadow: 0 1px 4px rgba(0, 64, 128, 0.3) !important;
         }
 
         /* Buton Absențe în Masă pe Coloană (⚡ a) */
@@ -429,20 +431,20 @@
         /* Linia de separare cronologică între trecut și viitor */
         #eregister table.table-sm thead tr.register-notes-header th.col-last-past,
         #eregister table.table-sm tbody td.col-last-past {
-            border-right: 2.5px solid #6366f1 !important;
-            box-shadow: 4px 0 8px -3px rgba(99, 102, 241, 0.18) !important;
+            border-right: 2.5px solid #0056b3 !important;
+            box-shadow: 4px 0 8px -3px rgba(0, 86, 179, 0.18) !important;
         }
 
         /* Interacțiune Hover și Focus pentru celulele din orele trecute și de azi (Light Mode) */
         body:not(.upsc-dark-mode) #eregister table.table-sm thead tr.register-notes-header th.col-past.hovered-col {
             background: #e2e8f0 !important;
             color: #1e293b !important;
-            border-bottom: 3px solid #6366f1 !important;
+            border-bottom: 3px solid #0056b3 !important;
         }
         body:not(.upsc-dark-mode) #eregister table.table-sm thead tr.register-notes-header th.col-past.focused-col {
             background: #cbd5e1 !important;
             color: #0f172a !important;
-            border-bottom: 3.5px solid #4f46e5 !important;
+            border-bottom: 3.5px solid #004080 !important;
         }
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody td.col-past.hovered-col { 
             background-color: #e2e8f0 !important; 
@@ -457,7 +459,7 @@
             border-color: #93c5fd !important;
         }
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody tr:hover td.col-past { background-color: #e2e8f0 !important; }
-        body:not(.upsc-dark-mode) #eregister table.table-sm tbody tr.focused-row td.col-past { background-color: #e0e7ff !important; }
+        body:not(.upsc-dark-mode) #eregister table.table-sm tbody tr.focused-row td.col-past { background-color: #dbeafe !important; }
         body:not(.upsc-dark-mode) #eregister table.table-sm tbody tr.focused-row td.col-past.focused-col { 
             background-color: #bfdbfe !important; 
             box-shadow: inset 0 0 0 2px #3b82f6 !important;
@@ -488,19 +490,23 @@
 
         tr[wire\\:id] td:nth-child(4), tr[wire\\:id] td:nth-child(5) { display: none !important; }
         input[wire\\:model="topic"] { width: 100% !important; height: 40px !important; border-radius: 8px !important; border: 1.5px solid #cbd5e1 !important; padding: 8px 14px !important; font-size: 0.95rem !important; color: #334155 !important; transition: all 0.2s; }
-        input[wire\\:model="topic"]:focus { border-color: #4f46e5 !important; background-color: #fff !important; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18) !important; outline: none; }
+        input[wire\\:model="topic"]:focus { border-color: #004080 !important; background-color: #fff !important; box-shadow: 0 0 0 3px rgba(0, 64, 128, 0.18) !important; outline: none; }
         #eregister thead th button.btn-danger { display: none !important; }
 
 
-        /* BARA DE CONTROL (TOOLBAR) */
+        /* BARA DE CONTROL (TOOLBAR) - FIXATĂ LA DERULARE */
+        .card:has(#upsc-controls-bar) {
+            overflow: visible !important;
+        }
         .upsc-controls-wrapper { 
-            display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
-            padding: 8px 14px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
-            border: 1px solid #e2e8f0; border-radius: 30px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-            width: fit-content;
+            position: sticky !important; top: 8px !important; z-index: 45 !important;
+            display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
+            padding: 8px 14px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+            border: 1px solid #cbd5e1; border-radius: 14px; box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.1);
+            width: 100%;
         }
         .upsc-brand-badge {
-            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            background: linear-gradient(135deg, #004080, #0056b3);
             color: #ffffff;
             font-size: 12.5px;
             font-weight: 700;
@@ -509,21 +515,41 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+            box-shadow: 0 2px 8px rgba(0, 64, 128, 0.3);
             letter-spacing: 0.3px;
         }
         .upsc-brand-badge b { font-weight: 900; background: rgba(255,255,255,0.22); padding: 1px 7px; border-radius: 6px; }
 
         .upsc-btn { 
-            padding: 7px 16px; border-radius: 9999px; font-weight: 600; cursor: pointer; border: none; 
+            padding: 5px 11px; border-radius: 9999px; font-weight: 600; cursor: pointer; border: none; 
             box-shadow: 0 2px 4px rgba(0,0,0,0.06); transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); 
-            font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+            font-size: 12.5px; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+            white-space: nowrap;
         }
         .upsc-btn:hover { transform: translateY(-1.5px); box-shadow: 0 5px 12px rgba(0,0,0,0.12); }
         .upsc-btn:active { transform: translateY(0); }
 
-        #toggle-extra-cols-btn, #toggle-pair-absences-btn, #toggle-highlight-past-btn { background-color: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
-        #toggle-extra-cols-btn:hover, #toggle-pair-absences-btn:hover, #toggle-highlight-past-btn:hover { background-color: #e2e8f0; color: #0f172a; }
+        #toggle-extra-cols-btn, #toggle-hide-past-btn, #toggle-pair-absences-btn, #toggle-highlight-past-btn,
+        #btn-jump-today, #toggle-compact-table-btn {
+            background-color: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;
+        }
+        #toggle-extra-cols-btn:hover, #toggle-hide-past-btn:hover, #toggle-pair-absences-btn:hover, #toggle-highlight-past-btn:hover,
+        #btn-jump-today:hover, #toggle-compact-table-btn:hover {
+            background-color: #e2e8f0; color: #0f172a;
+        }
+        #btn-jump-today {
+            background-color: #eff6ff; color: #004080; border-color: #bfdbfe; font-weight: 700;
+        }
+        #btn-jump-today:hover {
+            background-color: #dbeafe; color: #002b56; border-color: #93c5fd;
+        }
+        #toggle-hide-past-btn.active,
+        #toggle-compact-table-btn.active {
+            background: linear-gradient(135deg, #004080, #0056b3) !important;
+            color: #ffffff !important;
+            border-color: #004080 !important;
+            box-shadow: 0 2px 8px rgba(0, 64, 128, 0.35) !important;
+        }
         #toggle-pair-absences-btn.active {
             background: linear-gradient(135deg, #0284c7, #0369a1) !important;
             color: #ffffff !important;
@@ -536,10 +562,10 @@
             border-radius: 6px;
         }
         #toggle-highlight-past-btn.active {
-            background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
+            background: linear-gradient(135deg, #004080, #0056b3) !important;
             color: #ffffff !important;
-            border-color: #4f46e5 !important;
-            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35) !important;
+            border-color: #004080 !important;
+            box-shadow: 0 2px 8px rgba(0, 64, 128, 0.35) !important;
         }
         #toggle-highlight-past-btn.active b {
             background: rgba(255, 255, 255, 0.22);
@@ -548,10 +574,10 @@
         }
 
         .btn-stats { 
-            background: linear-gradient(135deg, #7c3aed, #6d28d9); color: white; 
-            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3); 
+            background: linear-gradient(135deg, #004080, #0369a1); color: white; 
+            box-shadow: 0 2px 8px rgba(0, 64, 128, 0.3); 
         }
-        .btn-stats:hover { box-shadow: 0 6px 16px rgba(124, 58, 237, 0.4); }
+        .btn-stats:hover { box-shadow: 0 6px 16px rgba(0, 64, 128, 0.4); }
 
         .btn-export { 
             background: linear-gradient(135deg, #10b981, #059669); color: white; 
@@ -568,12 +594,12 @@
         /* FLOATING SETTINGS FAB & PANEL */
         #upsc-settings-fab { 
             position: fixed; bottom: 24px; right: 24px; width: 52px; height: 52px; border-radius: 50%; 
-            background: linear-gradient(135deg, #4f46e5, #3b82f6); color: white; display: flex; 
+            background: linear-gradient(135deg, #004080, #3b82f6); color: white; display: flex; 
             align-items: center; justify-content: center; cursor: pointer; 
-            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.35); z-index: 9999; 
+            box-shadow: 0 8px 24px rgba(0, 64, 128, 0.35); z-index: 9999; 
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 2px solid rgba(255,255,255,0.25);
         }
-        #upsc-settings-fab:hover { transform: scale(1.1) rotate(60deg); box-shadow: 0 12px 30px rgba(79, 70, 229, 0.45); }
+        #upsc-settings-fab:hover { transform: scale(1.1) rotate(60deg); box-shadow: 0 12px 30px rgba(0, 64, 128, 0.45); }
         #upsc-settings-fab svg { width: 24px; height: 24px; }
         
         #upsc-settings-panel { 
@@ -599,15 +625,15 @@
             font-size: 14px; color: #1e293b; background-color: #f8fafc; transition: all 0.2s ease; box-sizing: border-box; 
         }
         #upsc-settings-panel input:focus, #upsc-settings-panel select:focus { 
-            background-color: #ffffff; border-color: #4f46e5; outline: none; 
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); 
+            background-color: #ffffff; border-color: #004080; outline: none; 
+            box-shadow: 0 0 0 3px rgba(0, 64, 128, 0.15); 
         }
         
         .help-tip { 
-            background-color: #eef2ff; border-left: 4px solid #4f46e5; padding: 14px; border-radius: 10px; 
-            margin-top: 18px; font-size: 13px; color: #3730a3; line-height: 1.55; 
+            background-color: #eff6ff; border-left: 4px solid #004080; padding: 14px; border-radius: 10px; 
+            margin-top: 18px; font-size: 13px; color: #002b56; line-height: 1.55; 
         }
-        .help-tip b { color: #1e1b4b; font-weight: 800; }
+        .help-tip b { color: #0f2442; font-weight: 800; }
         
         #mia-qr-container { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.3s ease-in-out, opacity 0.2s ease-in-out; text-align: center; }
         #mia-qr-container.show-qr { max-height: 260px; opacity: 1; margin-top: 10px; }
@@ -620,7 +646,7 @@
         .upsc-switch input { opacity: 0; width: 0; height: 0; }
         .upsc-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .3s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 9999px; }
         .upsc-slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .3s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
-        input:checked + .upsc-slider { background-color: #4f46e5; }
+        input:checked + .upsc-slider { background-color: #004080; }
         input:checked + .upsc-slider:before { transform: translateX(20px); }
 
         /* SECTIUNE TEMATICI */
@@ -635,7 +661,7 @@
         #toggle-topics-btn.active { background-color: #06b6d4; color: #ffffff; }
         #toggle-topics-btn:hover { background-color: #0891b2; color: #ffffff; }
         #upsc-topics-toolbar { display: flex; gap: 10px; margin-top: 14px; overflow: hidden; transition: all 0.3s ease; flex-wrap: wrap; width: 100%; }
-        .upsc-btn-apply { background: linear-gradient(135deg, #4f46e5, #4338ca); color: #fff; border-radius: 8px;}
+        .upsc-btn-apply { background: linear-gradient(135deg, #004080, #003366); color: #fff; border-radius: 8px;}
         .upsc-btn-copy { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border-radius: 8px;}
         .upsc-btn-paste { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border-radius: 8px;}
 
@@ -643,7 +669,7 @@
         #upsc-stats-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65) !important; z-index: 10000 !important; display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
         #upsc-stats-overlay.active { display: flex !important; animation: fadeIn 0.2s ease; }
         #upsc-stats-modal { background: #ffffff; border-radius: 18px; width: 480px; max-width: 92%; padding: 26px; box-shadow: 0 20px 45px -10px rgba(15,23,42,0.25); position: relative; border: 1px solid rgba(255,255,255,0.8); }
-        #upsc-stats-modal h3 { color: #4f46e5; margin: 0; font-size: 20px; font-weight: 800; }
+        #upsc-stats-modal h3 { color: #004080; margin: 0; font-size: 20px; font-weight: 800; }
         
         .upsc-modal-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f1f5f9; padding-bottom: 14px; margin-bottom: 18px; }
         .upsc-modal-close { 
@@ -658,7 +684,7 @@
         .stat-card:hover { transform: translateY(-2px); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
         .stat-val { font-size: 26px; font-weight: 900; line-height: 1; letter-spacing: -0.5px; }
         .stat-desc { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-top: 6px; letter-spacing: 0.5px;}
-        .stat-card.primary .stat-val { color: #4f46e5; }
+        .stat-card.primary .stat-val { color: #004080; }
         .stat-card.success .stat-val { color: #10b981; }
         .stat-card.danger .stat-val { color: #f43f5e; }
         .stat-card.info .stat-val { color: #06b6d4; }
@@ -683,8 +709,8 @@
         
         .prompt-box { background: #f8fafc; border: 1.5px dashed #cbd5e1; padding: 18px; border-radius: 12px; margin-bottom: 22px; position: relative; margin-top: 12px;}
         .prompt-text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.5px; color: #334155; white-space: pre-wrap; margin: 0; line-height: 1.6; font-weight: 500; }
-        .btn-copy-prompt { position: absolute; top: -12px; right: 14px; padding: 5px 14px; font-size: 11.5px; background: #4f46e5; color: white; border: none; border-radius: 9999px; cursor: pointer; font-weight: 700; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3); transition: all 0.2s; }
-        .btn-copy-prompt:hover { background: #4338ca; transform: scale(1.04); }
+        .btn-copy-prompt { position: absolute; top: -12px; right: 14px; padding: 5px 14px; font-size: 11.5px; background: #004080; color: white; border: none; border-radius: 9999px; cursor: pointer; font-weight: 700; box-shadow: 0 4px 10px rgba(0, 64, 128, 0.3); transition: all 0.2s; }
+        .btn-copy-prompt:hover { background: #003366; transform: scale(1.04); }
         
         .import-upload-zone { border: 2.5px dashed #10b981; background: #ecfdf5; padding: 36px 20px; text-align: center; border-radius: 14px; cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); margin-bottom: 10px; margin-top: 12px;}
         .import-upload-zone:hover { background: #d1fae5; border-color: #059669; transform: translateY(-2px); }
@@ -742,13 +768,13 @@
         body.upsc-dark-mode #eregister table.table-sm thead tr.register-notes-header th:not(.p-2):hover,
         body.upsc-dark-mode #eregister table.table-sm thead tr.register-notes-header th.hovered-col,
         body.upsc-dark-mode #eregister table.table-sm thead tr.register-notes-header th.focused-col {
-            background: #1e293b !important; color: #818cf8 !important; border-bottom-color: #6366f1 !important;
+            background: #1e293b !important; color: #60a5fa !important; border-bottom-color: #0056b3 !important;
         }
         body.upsc-dark-mode #eregister table.table-sm thead tr.register-notes-header th:nth-last-child(-n+7) {
             background: #162033 !important; color: #94a3b8 !important; border-left: 1px solid rgba(255, 255, 255, 0.06) !important; border-bottom: 2px solid #1e293b !important;
         }
         body.upsc-dark-mode #eregister table.table-sm thead tr.register-notes-header th:nth-last-child(1) {
-            background: #1e1b4b !important; color: #a5b4fc !important; border-left: 2px solid #6366f1 !important;
+            background: #0f2442 !important; color: #93c5fd !important; border-left: 2px solid #0056b3 !important;
         }
 
         body.upsc-dark-mode #eregister table.table-sm tbody th.text-left { 
@@ -765,14 +791,14 @@
         body.upsc-dark-mode #eregister table.table-sm tbody tr:hover,
         body.upsc-dark-mode #eregister table.table-sm tbody tr:hover > td,
         body.upsc-dark-mode #eregister table.table-sm tbody tr:hover > th { background-color: #162033 !important; }
-        body.upsc-dark-mode #eregister table.table-sm tbody tr:hover th.text-left span.text-dark { color: #818cf8 !important; }
+        body.upsc-dark-mode #eregister table.table-sm tbody tr:hover th.text-left span.text-dark { color: #60a5fa !important; }
 
         /* Evidențiere Puternică la Focus în Dark Mode */
         body.upsc-dark-mode #eregister table.table-sm tbody tr.focused-row { background-color: #1e294d !important; }
         body.upsc-dark-mode #eregister table.table-sm tbody tr.focused-row td { background-color: #1a233e !important; }
         body.upsc-dark-mode #eregister table.table-sm tbody tr.focused-row th.text-left {
             background-color: #1e294d !important;
-            border-left: 5px solid #818cf8 !important;
+            border-left: 5px solid #60a5fa !important;
             box-shadow: 4px 0 14px rgba(0, 0, 0, 0.5) !important;
         }
         body.upsc-dark-mode #eregister table.table-sm tbody tr.focused-row th.text-left span.text-dark {
@@ -782,9 +808,9 @@
             transform: scale(1.06) translateX(4px);
         }
         body.upsc-dark-mode #eregister table.table-sm tbody tr.focused-row th.text-left .user-avatar {
-            border-color: #818cf8 !important;
+            border-color: #60a5fa !important;
             transform: scale(1.18);
-            box-shadow: 0 4px 12px rgba(129, 140, 248, 0.4) !important;
+            box-shadow: 0 4px 12px rgba(96, 165, 250, 0.4) !important;
         }
 
         /* Coloane evidențiate în Dark Mode */
@@ -799,8 +825,8 @@
         }
         body.upsc-dark-mode #eregister table.table-sm thead tr.register-notes-header th.focused-col {
             background: #1e294d !important;
-            color: #c7d2fe !important;
-            border-bottom: 3px solid #818cf8 !important;
+            color: #bfdbfe !important;
+            border-bottom: 3px solid #60a5fa !important;
         }
         body.upsc-dark-mode #eregister table.table-sm tbody td.focused-col { background-color: #182038 !important; }
         body.upsc-dark-mode #eregister table.table-sm tbody tr.focused-row td.focused-col { background-color: #243054 !important; }
@@ -826,8 +852,8 @@
         }
         body.upsc-dark-mode #eregister table.table-sm tbody td input:hover { border-color: #64748b !important; }
         body.upsc-dark-mode #eregister table.table-sm tbody td input:focus { 
-            border-color: #818cf8 !important; background-color: #0f172a !important; 
-            box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.25) !important;
+            border-color: #60a5fa !important; background-color: #0f172a !important; 
+            box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.25) !important;
         }
         body.upsc-dark-mode #eregister table.table-sm tbody td input:disabled { background-color: #111827 !important; border-color: #1f2937 !important; color: #9ca3af !important; }
 
@@ -845,13 +871,13 @@
             background-color: #111827 !important; border-color: #334155 !important; color: #94a3b8 !important; 
         }
         body.upsc-dark-mode #eregister table.table-sm tbody td:nth-last-child(1) {
-            background-color: #161c36 !important; border-left: 2px solid #6366f1 !important;
+            background-color: #11223a !important; border-left: 2px solid #0056b3 !important;
         }
         body.upsc-dark-mode #eregister table.table-sm tbody tr.focused-row td:nth-last-child(1) {
             background-color: #1e2448 !important;
         }
         body.upsc-dark-mode #eregister table.table-sm tbody td:nth-last-child(1) input {
-            background-color: #1e1b4b !important; border-color: #6366f1 !important; color: #c7d2fe !important;
+            background-color: #0f2442 !important; border-color: #0056b3 !important; color: #bfdbfe !important;
         }
 
         /* HEATMAP în Dark Mode cu specificitate maximă */
@@ -931,9 +957,9 @@
             border-right: 1px solid #2563eb !important;
         }
         body.upsc-dark-mode .badge-today {
-            background: linear-gradient(135deg, #6366f1, #818cf8) !important;
+            background: linear-gradient(135deg, #0056b3, #60a5fa) !important;
             color: #ffffff !important;
-            box-shadow: 0 1px 6px rgba(129, 140, 248, 0.4) !important;
+            box-shadow: 0 1px 6px rgba(96, 165, 250, 0.4) !important;
         }
 
         body.upsc-dark-mode .btn-bulk-abs-col {
@@ -962,28 +988,28 @@
 
         body.upsc-dark-mode #eregister table.table-sm thead tr.register-notes-header th.col-last-past,
         body.upsc-dark-mode #eregister table.table-sm tbody td.col-last-past {
-            border-right: 2.5px solid #818cf8 !important;
-            box-shadow: 4px 0 8px -3px rgba(129, 140, 248, 0.3) !important;
+            border-right: 2.5px solid #60a5fa !important;
+            box-shadow: 4px 0 8px -3px rgba(96, 165, 250, 0.3) !important;
         }
 
         /* Interacțiune Hover și Focus pentru celulele din orele trecute și de azi (Dark Mode) */
         body.upsc-dark-mode #eregister table.table-sm thead tr.register-notes-header th.col-past.hovered-col {
             background: #172138 !important;
             color: #cbd5e1 !important;
-            border-bottom: 2.5px solid #6366f1 !important;
+            border-bottom: 2.5px solid #0056b3 !important;
         }
         body.upsc-dark-mode #eregister table.table-sm thead tr.register-notes-header th.col-past.focused-col {
             background: #1e2a4a !important;
-            color: #e0e7ff !important;
-            border-bottom: 3.5px solid #818cf8 !important;
+            color: #dbeafe !important;
+            border-bottom: 3.5px solid #60a5fa !important;
         }
         body.upsc-dark-mode #eregister table.table-sm tbody td.col-past.hovered-col {
             background-color: #141c2e !important;
         }
         body.upsc-dark-mode #eregister table.table-sm tbody td.col-past.focused-col {
             background-color: #1c2744 !important; /* Ton indigo-navy adânc, net diferit și mult mai vizibil decât fundalul mat #101726 */
-            border-left: 1px solid rgba(129, 140, 248, 0.35) !important;
-            border-right: 1px solid rgba(129, 140, 248, 0.35) !important;
+            border-left: 1px solid rgba(96, 165, 250, 0.35) !important;
+            border-right: 1px solid rgba(96, 165, 250, 0.35) !important;
         }
         body.upsc-dark-mode #eregister table.table-sm tbody td.col-past.focused-col input:not(.grade-excellent):not(.grade-good):not(.grade-ok):not(.grade-bad):not(.grade-abs) {
             background-color: #101726 !important;
@@ -994,7 +1020,7 @@
         body.upsc-dark-mode #eregister table.table-sm tbody tr.focused-row td.col-past { background-color: #18223a !important; }
         body.upsc-dark-mode #eregister table.table-sm tbody tr.focused-row td.col-past.focused-col { 
             background-color: #263660 !important; 
-            box-shadow: inset 0 0 0 2px #818cf8 !important;
+            box-shadow: inset 0 0 0 2px #60a5fa !important;
         }
 
         body.upsc-dark-mode #eregister table.table-sm thead tr.register-notes-header th.col-today.hovered-col {
@@ -1046,16 +1072,373 @@
         body.upsc-dark-mode #toggle-pair-absences-btn.active b { 
             background: rgba(255, 255, 255, 0.22); padding: 1px 6px; border-radius: 6px; 
         }
+        body.upsc-dark-mode #toggle-hide-past-btn,
+        body.upsc-dark-mode #toggle-compact-table-btn {
+            background-color: #1e293b !important; color: #cbd5e1 !important; border-color: #334155 !important;
+        }
+        body.upsc-dark-mode #toggle-hide-past-btn:hover,
+        body.upsc-dark-mode #toggle-compact-table-btn:hover {
+            background-color: #334155 !important; color: #f8fafc !important;
+        }
+        body.upsc-dark-mode #btn-jump-today {
+            background-color: rgba(0, 86, 179, 0.28) !important; color: #93c5fd !important; border-color: rgba(96, 165, 250, 0.4) !important;
+        }
+        body.upsc-dark-mode #btn-jump-today:hover {
+            background-color: rgba(0, 86, 179, 0.45) !important; color: #ffffff !important;
+        }
+        body.upsc-dark-mode #toggle-hide-past-btn.active,
+        body.upsc-dark-mode #toggle-compact-table-btn.active {
+            background: linear-gradient(135deg, #003366, #004080) !important;
+            color: #ffffff !important;
+            border-color: #60a5fa !important;
+            box-shadow: 0 2px 8px rgba(96, 165, 250, 0.45) !important;
+        }
+
+        /* ========================================================
+           1. BANDĂ REZUMAT COMPACTĂ (SUS) + EXTINDERE ÎNĂLȚIME TABEL
+           ======================================================== */
+        .upsc-register-summary-bar {
+            position: relative !important;
+            z-index: 200 !important;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 9px 16px;
+            margin-bottom: 10px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #004080;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+        }
+        .upsc-summary-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+        .upsc-summary-group {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 7px;
+            background: #004080;
+            color: #ffffff;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+        .upsc-summary-course {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .upsc-summary-chips {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .upsc-summary-chip {
+            padding: 2px 8px;
+            border-radius: 9999px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+        .upsc-summary-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .upsc-switcher-wrap {
+            position: relative;
+        }
+        .upsc-switcher-btn {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: #004080;
+            font-weight: 700;
+        }
+        .upsc-switcher-menu {
+            display: none;
+            position: fixed !important;
+            top: 0;
+            left: 0;
+            min-width: 290px;
+            max-width: 360px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            box-shadow: 0 14px 36px -6px rgba(15, 23, 42, 0.28);
+            z-index: 9998 !important;
+            overflow: hidden;
+        }
+        .upsc-switcher-menu.open {
+            display: block;
+        }
+        .upsc-switcher-header {
+            padding: 8px 14px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #64748b;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .upsc-switcher-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .upsc-switcher-item {
+            display: block;
+            padding: 9px 14px;
+            text-decoration: none !important;
+            border-bottom: 1px solid #f1f5f9;
+            transition: background-color 0.12s ease;
+        }
+        .upsc-switcher-item:hover {
+            background: #eff6ff;
+        }
+        .upsc-switcher-item.current {
+            background: #dbeafe;
+            border-left: 3px solid #004080;
+        }
+        .upsc-switcher-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 2px;
+        }
+        .upsc-switcher-group {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: #004080;
+        }
+        .upsc-switcher-year {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+        }
+        .upsc-switcher-course {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #1e293b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .upsc-switcher-empty {
+            padding: 14px;
+            font-size: 12.5px;
+            color: #64748b;
+            text-align: center;
+            line-height: 1.45;
+        }
+        .upsc-switcher-all {
+            display: block;
+            padding: 9px 14px;
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #004080;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            text-decoration: none !important;
+        }
+        .upsc-switcher-all:hover {
+            background: #eff6ff;
+        }
+        .upsc-topics-counter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1px 8px;
+            margin-left: 4px;
+            border-radius: 9999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+        .upsc-topics-counter.done {
+            background: #dcfce7;
+            color: #15803d;
+            border-color: #86efac;
+        }
+
+        body.upsc-dark-mode .upsc-switcher-btn {
+            background: rgba(0, 86, 179, 0.28);
+            border-color: rgba(96, 165, 250, 0.4);
+            color: #93c5fd;
+        }
+        body.upsc-dark-mode .upsc-switcher-menu {
+            background: #131b2e;
+            border-color: #334155;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+        }
+        body.upsc-dark-mode .upsc-switcher-header {
+            background: #0f172a;
+            color: #94a3b8;
+            border-bottom-color: rgba(255, 255, 255, 0.08);
+        }
+        body.upsc-dark-mode .upsc-switcher-item {
+            border-bottom-color: rgba(255, 255, 255, 0.06);
+        }
+        body.upsc-dark-mode .upsc-switcher-item:hover {
+            background: rgba(37, 99, 235, 0.18);
+        }
+        body.upsc-dark-mode .upsc-switcher-item.current {
+            background: rgba(0, 86, 179, 0.34);
+            border-left-color: #60a5fa;
+        }
+        body.upsc-dark-mode .upsc-switcher-group {
+            color: #93c5fd;
+        }
+        body.upsc-dark-mode .upsc-switcher-course {
+            color: #f8fafc;
+        }
+        body.upsc-dark-mode .upsc-switcher-all {
+            background: #0f172a;
+            color: #93c5fd;
+            border-top-color: rgba(255, 255, 255, 0.08);
+        }
+        body.upsc-dark-mode .upsc-switcher-all:hover {
+            background: #1e293b;
+        }
+        body.upsc-dark-mode .upsc-topics-counter {
+            background: rgba(217, 119, 6, 0.25);
+            color: #fcd34d;
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+        body.upsc-dark-mode .upsc-topics-counter.done {
+            background: rgba(16, 185, 129, 0.25);
+            color: #6ee7b7;
+            border-color: rgba(52, 211, 153, 0.4);
+        }
+        .upsc-summary-toggle {
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+        .upsc-summary-toggle:hover {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            color: #004080;
+        }
+
+        body.upsc-compact-header .upsc-top-info-row {
+            display: none !important;
+        }
+        body.upsc-compact-header .tab-pane.scrollable-content {
+            height: calc(100vh - 185px) !important;
+        }
+
+        body.upsc-dark-mode .upsc-register-summary-bar {
+            background: #131b2e;
+            border-color: rgba(255, 255, 255, 0.1);
+            border-left-color: #3b82f6;
+        }
+        body.upsc-dark-mode .upsc-summary-group {
+            background: #1d4ed8;
+            color: #eff6ff;
+        }
+        body.upsc-dark-mode .upsc-summary-course {
+            color: #f8fafc;
+        }
+        body.upsc-dark-mode .upsc-summary-chip {
+            background: #1e293b;
+            border-color: #334155;
+            color: #94a3b8;
+        }
+        body.upsc-dark-mode .upsc-summary-toggle {
+            background: #1e293b;
+            border-color: #334155;
+            color: #cbd5e1;
+        }
+        body.upsc-dark-mode .upsc-summary-toggle:hover {
+            background: #273549;
+            color: #ffffff;
+        }
+
+        /* ========================================================
+           2. MOD COMPACT (MAI MULȚI STUDENȚI ȘI DATE PE ECRAN)
+           ======================================================== */
+        body.upsc-compact-table #eregister table.table-sm thead tr:first-child th {
+            padding: 6px 14px !important;
+            font-size: 11.5px !important;
+        }
+        body.upsc-compact-table #eregister table.table-sm thead tr.register-notes-header th {
+            top: 29px !important;
+            padding: 5px 3px !important;
+        }
+        body.upsc-compact-table #eregister table.table-sm thead tr.register-notes-header th.p-2 {
+            top: 29px !important;
+            min-width: 13rem !important;
+            width: 13rem !important;
+            padding: 6px 10px !important;
+        }
+        body.upsc-compact-table #eregister table.table-sm thead tr.register-notes-header th.p-2 > div[style*="width"] {
+            width: 11.2rem !important;
+            font-size: 12px !important;
+        }
+        body.upsc-compact-table #eregister table.table-sm thead tr.register-notes-header th:not(.p-2):not(:nth-last-child(-n+7)) {
+            min-width: 42px !important;
+            font-size: 11.5px !important;
+            line-height: 1.2 !important;
+        }
+        body.upsc-compact-table #eregister table.table-sm tbody th.text-left {
+            width: 13rem !important;
+            min-width: 13rem !important;
+            padding: 3px 10px !important;
+        }
+        body.upsc-compact-table #eregister table.table-sm tbody th.text-left .user-avatar {
+            width: 24px !important;
+            height: 24px !important;
+            border-radius: 7px !important;
+            margin-right: 8px !important;
+        }
+        body.upsc-compact-table #eregister table.table-sm tbody th.text-left span.text-dark {
+            font-size: 12.5px !important;
+            line-height: 1.2 !important;
+        }
+        body.upsc-compact-table #eregister table.table-sm tbody td {
+            padding: 2px 1px !important;
+        }
+        body.upsc-compact-table #eregister table.table-sm tbody td input,
+        body.upsc-compact-table #eregister .student-note,
+        body.upsc-compact-table #eregister .student-evaluation {
+            height: 29px !important;
+            width: 30px !important;
+            line-height: 29px !important;
+            font-size: 13px !important;
+            border-radius: 6px !important;
+        }
         body.upsc-dark-mode #toggle-highlight-past-btn.active { 
-            background: linear-gradient(135deg, #4338ca, #4f46e5) !important; 
+            background: linear-gradient(135deg, #003366, #004080) !important; 
             color: #ffffff !important; 
-            border-color: #818cf8 !important; 
-            box-shadow: 0 2px 8px rgba(129, 140, 248, 0.45) !important; 
+            border-color: #60a5fa !important; 
+            box-shadow: 0 2px 8px rgba(96, 165, 250, 0.45) !important; 
         }
         body.upsc-dark-mode #toggle-highlight-past-btn.active b { 
             background: rgba(255, 255, 255, 0.22); padding: 1px 6px; border-radius: 6px; 
         }
-        body.upsc-dark-mode .help-tip { background-color: #162033 !important; border-left-color: #4f46e5 !important; color: #93c5fd !important; }
+        body.upsc-dark-mode .help-tip { background-color: #162033 !important; border-left-color: #004080 !important; color: #93c5fd !important; }
         body.upsc-dark-mode .help-tip b { color: #e2e8f0 !important; }
         body.upsc-dark-mode .list-group-item { color: #cbd5e1 !important; }
         body.upsc-dark-mode .breadcrumb { background-color: #131b2e !important; }
@@ -1081,25 +1464,819 @@
         }
         .upsc-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        /* Rânduri selectabile pentru selectarea grupei */
-        .clickable-group-row {
-            cursor: pointer;
-            transition: background-color 0.15s ease, transform 0.1s ease;
-        }
-        .clickable-group-row:hover {
-            background-color: rgba(79, 70, 229, 0.08) !important;
-        }
-        body.upsc-dark-mode .clickable-group-row:hover {
-            background-color: rgba(79, 70, 229, 0.18) !important;
+        /* ========================================================
+           INTERFAȚĂ MODERNĂ SELECTARE REGISTRE (CATEGORII & SORTARE)
+           ======================================================== */
+        .upsc-native-hidden {
+            display: none !important;
         }
 
-        /* Ascundere ultima coloană pe pagina de selectare a grupei */
-        body.upsc-selection-page table th:last-child,
-        body.upsc-selection-page table td:last-child {
+        body.upsc-selection-page .card-header.upsc-filters-collapsed {
             display: none !important;
+        }
+
+        #upsc-registers-dashboard {
+            font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .upsc-reg-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 18px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+        }
+
+        .upsc-reg-pills {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .upsc-reg-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            border-radius: 9999px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            user-select: none;
+        }
+
+        .upsc-reg-pill:hover {
+            border-color: #94a3b8;
+            background: #f1f5f9;
+        }
+
+        .upsc-reg-pill.active {
+            background: #004080;
+            border-color: #004080;
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(0, 64, 128, 0.28);
+        }
+
+        .upsc-reg-pill.active[data-cat="c1_fr"] {
+            background: #0d9488;
+            border-color: #0d9488;
+            box-shadow: 0 3px 10px rgba(13, 148, 136, 0.28);
+        }
+
+        .upsc-reg-pill.active[data-cat="c2_master"] {
+            background: #b45309;
+            border-color: #b45309;
+            box-shadow: 0 3px 10px rgba(180, 83, 9, 0.28);
+        }
+
+        .upsc-reg-pill[data-cat="archive"] {
+            border-style: dashed;
+            border-color: #cbd5e1;
+            color: #475569;
+        }
+
+        .upsc-reg-pill.active[data-cat="archive"] {
+            border-style: solid;
+            background: #475569;
+            border-color: #475569;
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(71, 85, 105, 0.28);
+        }
+
+        .upsc-reg-archive-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px dashed #cbd5e1;
+            background: #f8fafc;
+            color: #475569;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .upsc-reg-archive-banner:hover {
+            border-color: #64748b;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .upsc-reg-archive-banner-btn {
+            font-weight: 700;
+            color: #004080;
+            white-space: nowrap;
+        }
+
+        body.upsc-dark-mode .upsc-reg-pill[data-cat="archive"] {
+            border-color: #475569;
+            color: #94a3b8;
+        }
+
+        body.upsc-dark-mode .upsc-reg-pill.active[data-cat="archive"] {
+            background: #475569;
+            border-color: #64748b;
+            color: #f8fafc;
+        }
+
+        body.upsc-dark-mode .upsc-reg-archive-banner {
+            background: #131b2e;
+            border-color: #334155;
+            color: #94a3b8;
+        }
+
+        body.upsc-dark-mode .upsc-reg-archive-banner:hover {
+            background: #192338;
+            border-color: #64748b;
+            color: #f8fafc;
+        }
+
+        body.upsc-dark-mode .upsc-reg-archive-banner-btn {
+            color: #60a5fa;
+        }
+
+        .upsc-reg-pill-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: 9999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .upsc-reg-pill.active .upsc-reg-pill-count {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        .upsc-reg-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .upsc-reg-search-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .upsc-reg-search-icon {
+            position: absolute;
+            left: 11px;
+            color: #94a3b8;
+            pointer-events: none;
+            font-size: 13px;
+        }
+
+        .upsc-reg-search {
+            width: 240px;
+            padding: 7px 30px 7px 32px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .upsc-reg-search:focus {
+            border-color: #004080;
+            box-shadow: 0 0 0 3px rgba(0, 64, 128, 0.14);
+        }
+
+        .upsc-reg-search-clear {
+            position: absolute;
+            right: 8px;
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 2px 4px;
+            line-height: 1;
+            display: none;
+        }
+
+        .upsc-reg-search-clear.visible {
+            display: block;
+        }
+
+        .upsc-reg-toggle-native {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #475569;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .upsc-reg-toggle-native:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .upsc-reg-loading-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 9999px;
+            background: #eff6ff;
+            color: #004080;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #bfdbfe;
+        }
+
+        .upsc-reg-spinner {
+            width: 12px;
+            height: 12px;
+            border: 2px solid #bfdbfe;
+            border-top-color: #004080;
+            border-radius: 50%;
+            animation: upsc-spin 0.7s linear infinite;
+        }
+
+        @keyframes upsc-spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .upsc-reg-section {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            background: #ffffff;
+            overflow: hidden;
+            box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.05);
+        }
+
+        .upsc-reg-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            border-left: 4px solid #004080;
+        }
+
+        .upsc-reg-section[data-cat="c1_zi"] .upsc-reg-section-header {
+            border-left-color: #004080;
+            background: linear-gradient(90deg, rgba(0, 64, 128, 0.07) 0%, #f8fafc 45%);
+        }
+
+        .upsc-reg-section[data-cat="c1_fr"] .upsc-reg-section-header {
+            border-left-color: #0d9488;
+            background: linear-gradient(90deg, rgba(13, 148, 136, 0.07) 0%, #f8fafc 45%);
+        }
+
+        .upsc-reg-section[data-cat="c2_master"] .upsc-reg-section-header {
+            border-left-color: #b45309;
+            background: linear-gradient(90deg, rgba(180, 83, 9, 0.07) 0%, #f8fafc 45%);
+        }
+
+        .upsc-reg-section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.01em;
+        }
+
+        .upsc-reg-section-badge {
+            padding: 3px 10px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .upsc-reg-section[data-cat="c1_zi"] .upsc-reg-section-badge {
+            background: #dbeafe;
+            color: #004080;
+        }
+
+        .upsc-reg-section[data-cat="c1_fr"] .upsc-reg-section-badge {
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+
+        .upsc-reg-section[data-cat="c2_master"] .upsc-reg-section-badge {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .upsc-reg-table-wrap {
+            overflow-x: auto;
+        }
+
+        .upsc-reg-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+            font-size: 13.5px;
+        }
+
+        .upsc-reg-table thead th {
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 10px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+            transition: color 0.15s ease;
+        }
+
+        .upsc-reg-table thead th:hover {
+            color: #0f172a;
+        }
+
+        .upsc-reg-table thead th .upsc-sort-ind {
+            margin-left: 5px;
+            font-size: 10px;
+            opacity: 0.65;
+        }
+
+        .upsc-reg-table tbody tr {
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+            transition: background-color 0.13s ease;
+        }
+
+        .upsc-reg-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .upsc-reg-table tbody tr:hover {
+            background-color: rgba(0, 64, 128, 0.06);
+        }
+
+        .upsc-reg-table tbody td {
+            padding: 11px 16px;
+            vertical-align: middle;
+            color: #1e293b;
+        }
+
+        .upsc-reg-col-year {
+            width: 135px;
+            white-space: nowrap;
+        }
+
+        .upsc-reg-col-course {
+            width: 38%;
+        }
+
+        .upsc-reg-col-group {
+            width: 21%;
+            white-space: nowrap;
+        }
+
+        .upsc-reg-col-program {
+            width: 30%;
+        }
+
+        .upsc-year-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+
+        .upsc-year-pill[data-year="2"] {
+            background: #ecfdf5;
+            color: #047857;
+            border-color: #a7f3d0;
+        }
+
+        .upsc-year-pill[data-year="3"] {
+            background: #fef3c7;
+            color: #b45309;
+            border-color: #fde68a;
+        }
+
+        .upsc-year-pill[data-year="4"] {
+            background: #e0f2fe;
+            color: #0369a1;
+            border-color: #bae6fd;
+        }
+
+        .upsc-sem-sub {
+            display: inline-block;
+            margin-left: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+
+        .upsc-course-name {
+            font-weight: 600;
+            color: #0f172a;
+            line-height: 1.35;
+        }
+
+        .upsc-group-tag {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 7px;
+            background: #f1f5f9;
+            color: #334155;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12.5px;
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+        }
+
+        .upsc-program-cell-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .upsc-program-text {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.35;
+        }
+
+        .upsc-pin-btn {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: transparent;
+            color: #94a3b8;
+            cursor: pointer;
+            opacity: 0.35;
+            transition: all 0.15s ease;
+        }
+
+        .upsc-reg-table tbody tr:hover .upsc-pin-btn {
+            opacity: 0.85;
+        }
+
+        .upsc-pin-btn:hover {
+            opacity: 1 !important;
+            color: #004080;
+            background: #eff6ff;
+            border-color: #bfdbfe;
+        }
+
+        .upsc-pin-btn.pinned {
+            opacity: 1;
+            color: #004080;
+            background: #dbeafe;
+            border-color: #93c5fd;
+        }
+
+        .upsc-pin-btn.pinned svg {
+            fill: currentColor;
+        }
+
+        .upsc-section-icon {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .upsc-reg-section[data-cat="pinned"] {
+            border-color: #93c5fd;
+            box-shadow: 0 4px 14px -2px rgba(0, 64, 128, 0.1);
+        }
+
+        .upsc-reg-section[data-cat="pinned"] .upsc-reg-section-header {
+            border-left-color: #004080;
+            background: linear-gradient(90deg, rgba(0, 64, 128, 0.12) 0%, #f0f7ff 55%);
+        }
+
+        .upsc-reg-section[data-cat="pinned"] .upsc-section-icon {
+            color: #004080;
+        }
+
+        .upsc-reg-section[data-cat="pinned"] .upsc-reg-section-badge {
+            background: #004080;
+            color: #ffffff;
+        }
+
+        body.upsc-dark-mode .upsc-pin-btn {
+            color: #64748b;
+        }
+
+        body.upsc-dark-mode .upsc-pin-btn:hover {
+            color: #93c5fd;
+            background: rgba(37, 99, 235, 0.2);
+            border-color: rgba(96, 165, 250, 0.4);
+        }
+
+        body.upsc-dark-mode .upsc-pin-btn.pinned {
+            color: #93c5fd;
+            background: rgba(0, 86, 179, 0.38);
+            border-color: rgba(96, 165, 250, 0.55);
+        }
+
+        body.upsc-dark-mode .upsc-reg-section[data-cat="pinned"] {
+            border-color: rgba(96, 165, 250, 0.4);
+        }
+
+        body.upsc-dark-mode .upsc-reg-section[data-cat="pinned"] .upsc-reg-section-header {
+            border-left-color: #3b82f6;
+            background: linear-gradient(90deg, rgba(0, 86, 179, 0.34) 0%, #192338 55%);
+        }
+
+        body.upsc-dark-mode .upsc-reg-section[data-cat="pinned"] .upsc-section-icon {
+            color: #60a5fa;
+        }
+
+        body.upsc-dark-mode .upsc-reg-section[data-cat="pinned"] .upsc-reg-section-badge {
+            background: #1d4ed8;
+            color: #eff6ff;
+        }
+
+        .upsc-reg-empty {
+            padding: 28px 18px;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 14px;
+        }
+
+        /* Dark Mode 2.0 pentru Interfața de Registre */
+        body.upsc-dark-mode .upsc-reg-toolbar {
+            background: #131b2e;
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        body.upsc-dark-mode .upsc-reg-pill {
+            background: #1e293b;
+            border-color: #334155;
+            color: #cbd5e1;
+        }
+
+        body.upsc-dark-mode .upsc-reg-pill:hover {
+            background: #273549;
+            border-color: #475569;
+        }
+
+        body.upsc-dark-mode .upsc-reg-pill-count {
+            background: #0f172a;
+            color: #cbd5e1;
+        }
+
+        body.upsc-dark-mode .upsc-reg-search {
+            background: #0f172a;
+            border-color: #334155;
+            color: #f8fafc;
+        }
+
+        body.upsc-dark-mode .upsc-reg-toggle-native {
+            background: #1e293b;
+            border-color: #334155;
+            color: #cbd5e1;
+        }
+
+        body.upsc-dark-mode .upsc-reg-toggle-native:hover {
+            background: #273549;
+            color: #ffffff;
+        }
+
+        body.upsc-dark-mode .upsc-reg-loading-badge {
+            background: rgba(0, 64, 128, 0.35);
+            color: #bfdbfe;
+            border-color: rgba(96, 165, 250, 0.35);
+        }
+
+        body.upsc-dark-mode .upsc-reg-section {
+            background: #131b2e;
+            border-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        body.upsc-dark-mode .upsc-reg-section-header {
+            background: #192338;
+            border-bottom-color: rgba(255, 255, 255, 0.08);
+        }
+
+        body.upsc-dark-mode .upsc-reg-section[data-cat="c1_zi"] .upsc-reg-section-header {
+            background: linear-gradient(90deg, rgba(0, 86, 179, 0.28) 0%, #192338 50%);
+        }
+
+        body.upsc-dark-mode .upsc-reg-section[data-cat="c1_fr"] .upsc-reg-section-header {
+            background: linear-gradient(90deg, rgba(13, 148, 136, 0.22) 0%, #192338 50%);
+        }
+
+        body.upsc-dark-mode .upsc-reg-section[data-cat="c2_master"] .upsc-reg-section-header {
+            background: linear-gradient(90deg, rgba(180, 83, 9, 0.24) 0%, #192338 50%);
+        }
+
+        body.upsc-dark-mode .upsc-reg-section-title {
+            color: #f8fafc;
+        }
+
+        body.upsc-dark-mode .upsc-reg-section[data-cat="c1_zi"] .upsc-reg-section-badge {
+            background: rgba(0, 86, 179, 0.34);
+            color: #bfdbfe;
+        }
+
+        body.upsc-dark-mode .upsc-reg-section[data-cat="c1_fr"] .upsc-reg-section-badge {
+            background: rgba(13, 148, 136, 0.28);
+            color: #99f6e4;
+        }
+
+        body.upsc-dark-mode .upsc-reg-section[data-cat="c2_master"] .upsc-reg-section-badge {
+            background: rgba(180, 83, 9, 0.3);
+            color: #fde68a;
+        }
+
+        body.upsc-dark-mode .upsc-reg-table thead th {
+            background: #0f172a;
+            color: #94a3b8;
+            border-bottom-color: rgba(255, 255, 255, 0.08);
+        }
+
+        body.upsc-dark-mode .upsc-reg-table thead th:hover {
+            color: #f8fafc;
+        }
+
+        body.upsc-dark-mode .upsc-reg-table tbody tr {
+            border-bottom-color: rgba(255, 255, 255, 0.06);
+        }
+
+        body.upsc-dark-mode .upsc-reg-table tbody tr:hover {
+            background-color: rgba(37, 99, 235, 0.16);
+        }
+
+        body.upsc-dark-mode .upsc-reg-table tbody td {
+            color: #e2e8f0;
+        }
+
+        body.upsc-dark-mode .upsc-course-name {
+            color: #f8fafc;
+        }
+
+        body.upsc-dark-mode .upsc-group-tag {
+            background: #1e293b;
+            color: #e2e8f0;
+            border-color: #334155;
+        }
+
+        body.upsc-dark-mode .upsc-program-text {
+            color: #94a3b8;
+        }
+
+        body.upsc-dark-mode .upsc-year-pill {
+            background: rgba(59, 130, 246, 0.2);
+            color: #93c5fd;
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        body.upsc-dark-mode .upsc-year-pill[data-year="2"] {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+
+        body.upsc-dark-mode .upsc-year-pill[data-year="3"] {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+
+        body.upsc-dark-mode .upsc-year-pill[data-year="4"] {
+            background: rgba(14, 165, 233, 0.22);
+            color: #7dd3fc;
+            border-color: rgba(14, 165, 233, 0.4);
+        }
+
+        body.upsc-dark-mode .upsc-reg-empty {
+            background: #131b2e;
+            border-color: #334155;
+            color: #94a3b8;
         }
 
         @keyframes upsc-pulse-confirm {
             0% { transform: scale(1); }
             100% { transform: scale(1.07); }
+        }
+
+        /* ========================================================
+           STILIZARE ABSENȚE SPECIALE: b (Bolnav) și m (Motivat)
+           ======================================================== */
+        /* Bolnav (b) - Nuanțe calde de Chihlimbar / Portocaliu */
+        #eregister input.grade-bolnav,
+        #eregister table.table-sm tbody td input.grade-bolnav,
+        body:not(.upsc-dark-mode) #eregister table.table-sm tbody td input.grade-bolnav {
+            background-color: #fef3c7 !important;
+            border: 1.5px solid #f59e0b !important;
+            color: #b45309 !important;
+            font-weight: 900 !important;
+            box-shadow: 0 2px 5px rgba(245, 158, 11, 0.25) !important;
+        }
+
+        body.upsc-dark-mode #eregister input.grade-bolnav,
+        body.upsc-dark-mode #eregister table.table-sm tbody td input.grade-bolnav {
+            background-color: rgba(217, 119, 6, 0.35) !important;
+            color: #fde68a !important;
+            border: 1.5px solid rgba(251, 191, 36, 0.7) !important;
+            font-weight: 900 !important;
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.2) !important;
+        }
+
+        /* Motivat (m) - Nuanțe moderne de Bleu / Azur */
+        #eregister input.grade-motivat,
+        #eregister table.table-sm tbody td input.grade-motivat,
+        body:not(.upsc-dark-mode) #eregister table.table-sm tbody td input.grade-motivat {
+            background-color: #e0f2fe !important;
+            border: 1.5px solid #0284c7 !important;
+            color: #0369a1 !important;
+            font-weight: 900 !important;
+            box-shadow: 0 2px 5px rgba(2, 132, 199, 0.25) !important;
+        }
+
+        body.upsc-dark-mode #eregister input.grade-motivat,
+        body.upsc-dark-mode #eregister table.table-sm tbody td input.grade-motivat {
+            background-color: rgba(2, 132, 199, 0.35) !important;
+            color: #bae6fd !important;
+            border: 1.5px solid rgba(56, 189, 248, 0.7) !important;
+            font-weight: 900 !important;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.2) !important;
+        }
+
+        /* Butoane pop-up evaluare (b și m) */
+        #keyboardEvaluationsPopup .button-row {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-wrap: nowrap !important;
+            gap: 2px !important;
+        }
+
+        #keyboardEvaluationsPopup button.upsc-btn-b {
+            border-color: #f59e0b !important;
+            color: #d97706 !important;
+            font-weight: 800 !important;
+        }
+        #keyboardEvaluationsPopup button.upsc-btn-b:hover,
+        #keyboardEvaluationsPopup button.upsc-btn-b.active {
+            background-color: #f59e0b !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.4) !important;
+        }
+
+        #keyboardEvaluationsPopup button.upsc-btn-m {
+            border-color: #0284c7 !important;
+            color: #0284c7 !important;
+            font-weight: 800 !important;
+        }
+        #keyboardEvaluationsPopup button.upsc-btn-m:hover,
+        #keyboardEvaluationsPopup button.upsc-btn-m.active {
+            background-color: #0284c7 !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.4) !important;
         }
