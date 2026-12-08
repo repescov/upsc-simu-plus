@@ -3,7 +3,15 @@
 
     // Schimbare titlu pagină
     document.title = 'SIMU UPSC';
-    console.log('%c[UPSC SIMU Plus v16.0]%c Modern UPSC Design Activat! 🚀', 'background: #004080; color: #fff; padding: 4px 8px; border-radius: 4px; font-weight: bold;', 'color: #004080; font-weight: bold;');
+    console.log('%c[UPSC SIMU Plus v16.1]%c Modern UPSC Design Activat! 🚀', 'background: #004080; color: #fff; padding: 4px 8px; border-radius: 4px; font-weight: bold;', 'color: #004080; font-weight: bold;');
+
+    const TOPIC_INPUT_SELECTOR = 'input[wire\\:model="topic"], input[wire\\:model\\.live="topic"], input[data-er-field="topic"]';
+
+    function getRegisterCardBody() {
+        if (!window.jQuery) return null;
+        const $card = window.jQuery('#eregister').closest('.card-body');
+        return $card.length ? $card : window.jQuery('.card-body');
+    }
 
     // ==========================================
     // 1. STILIZAREA UNIVERSALĂ (Încărcată ultra-rapid din style.css via manifest.json)
@@ -253,9 +261,10 @@
         const match = window.location.pathname.match(/\/electronicRegister\/(\d+)/);
         if (match) return match[1];
         
-        const wireEl = document.querySelector('[wire\\:initial-data*="register_id"]');
+        const wireEl = document.querySelector('[wire\\:snapshot*="register_id"], [wire\\:initial-data*="register_id"]');
         if (wireEl) {
-            const m = wireEl.getAttribute('wire:initial-data').match(/["']register_id["']\s*:\s*(\d+)/);
+            const rawWire = wireEl.getAttribute('wire:snapshot') || wireEl.getAttribute('wire:initial-data') || '';
+            const m = rawWire.match(/["']register_id["']\s*:\s*(\d+)/);
             if (m) return m[1];
         }
 
@@ -720,8 +729,16 @@
         jumpTodayBtn.title = 'Derulează rapid la coloana zilei de azi (sau ultima lecție trecută).';
         jumpTodayBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            highlightDateColumns();
-            scrollToTodayColumn(true);
+            // Dacă vizualizarea nativă pe săptămâni este activă, sărim întâi la săptămâna curentă
+            const weekViewActive = document.querySelector('#er-week-toolbar button[data-er-view="week"].is-active');
+            const currentWeekBtn = document.querySelector('#er-week-toolbar button[data-er-current]');
+            if (weekViewActive && currentWeekBtn && !currentWeekBtn.disabled) {
+                currentWeekBtn.click();
+            }
+            setTimeout(() => {
+                highlightDateColumns();
+                scrollToTodayColumn(true);
+            }, 40);
         });
 
         // Buton Mod Compact (densitate rânduri/coloane)
@@ -766,7 +783,7 @@
 
         const brandBadge = document.createElement('div');
         brandBadge.className = 'upsc-brand-badge';
-        brandBadge.innerHTML = '⚡ UPSC Plus <b>v16.0</b>';
+        brandBadge.innerHTML = '⚡ UPSC Plus <b>v16.1</b>';
 
         controlsBar.appendChild(brandBadge);
         controlsBar.appendChild(jumpTodayBtn);
@@ -904,7 +921,9 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
                     const ths = Array.from(tr.querySelectorAll('th'));
                     let matches = 0;
                     ths.forEach(th => {
-                        if (th.innerText.match(/\d{1,2}\s+[a-z]{3}/i) || th.innerText.match(/\d{1,2}[\.\/]\d{1,2}/)) matches++;
+                        if (th.classList.contains('er-empty-week')) return;
+                        const txt = (th.textContent || '').replace(/\s+/g, ' ').trim();
+                        if (txt.match(/\d{1,2}\s+[a-z]{3}/i) || txt.match(/\d{1,2}[\.\/]\d{1,2}/)) matches++;
                     });
                     if (!dateHeaderRow || matches > dateHeaderRow.matches) { dateHeaderRow = { tr, matches, ths }; }
                 });
@@ -917,14 +936,16 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
                 let currentVisualIdx = 0;
                 dateHeaderRow.ths.forEach((th) => {
                     const colspan = parseInt(th.getAttribute('colspan') || '1');
-                    let txt = th.innerText.toLowerCase().trim();
-                    let m = txt.match(/(\d{1,2})\s+([a-z]{3})/) || txt.match(/(\d{1,2})[\.\/](\d{1,2})/);
-                    if (m) {
-                        let d = m[1].padStart(2, '0');
-                        let monthPart = m[2];
-                        let mon = isNaN(monthPart) ? monthMap[monthPart.substring(0,3)] : monthPart.padStart(2, '0');
-                        if (mon) {
-                            for (let c = 0; c < colspan; c++) { simuDateSlots.push({ date: `${d}.${mon}`, index: currentVisualIdx + c }); }
+                    if (!th.classList.contains('er-empty-week')) {
+                        let txt = (th.textContent || '').replace(/\s+/g, ' ').toLowerCase().trim();
+                        let m = txt.match(/(\d{1,2})\s+([a-z]{3})/) || txt.match(/(\d{1,2})[\.\/](\d{1,2})/);
+                        if (m) {
+                            let d = m[1].padStart(2, '0');
+                            let monthPart = m[2];
+                            let mon = isNaN(monthPart) ? monthMap[monthPart.substring(0,3)] : monthPart.padStart(2, '0');
+                            if (mon) {
+                                for (let c = 0; c < colspan; c++) { simuDateSlots.push({ date: `${d}.${mon}`, index: currentVisualIdx + c }); }
+                            }
                         }
                     }
                     currentVisualIdx += colspan;
@@ -1021,7 +1042,8 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
                 const baseUrl = getRegisterBaseUrl();
                 $('#eregister').load(`${baseUrl}/${registerId} #eregister > table`, function () {
                     runAllDecorations();
-                    $('.card-body').unblock();
+                    const $cardBody = getRegisterCardBody();
+                    if ($cardBody && $cardBody.unblock) $cardBody.unblock();
                     if (window.toastr) {
                         toastr.success(`Turbo Import finalizat: ${completedTasks} note actualizate cu succes!`, "UPSC Plus", { progressBar: true });
                     }
@@ -1252,7 +1274,7 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
             }
 
             let headerRow = ["Nume Student"];
-            let allHeaderThs = document.querySelectorAll('#eregister thead.sticky-thead th');
+            let allHeaderThs = document.querySelectorAll('#eregister thead tr.register-notes-header th:not(.er-empty-week)');
             
             let monthMap = { 
                 'Jan':'01', 'Ian':'01', 'Feb':'02', 'Mar':'03', 'Apr':'04', 
@@ -1263,7 +1285,8 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
             allHeaderThs.forEach((th, index) => {
                 if (index === 0) return; 
 
-                let cleanText = th.innerText.split('Sigur stergeti')[0]; 
+                let cleanText = (th.textContent || '').split('Sigur stergeti')[0]; 
+                cleanText = cleanText.replace(/⚡\s*a|Sigur\?\s*⚡?|⏳\s*\.\.\./g, ' ');
                 cleanText = cleanText.replace(/\s+/g, ' ').trim(); 
                 cleanText = cleanText.replace(/Semestrul \d/gi, '').replace(groupName, '').trim();
                 cleanText = cleanText.replace(/\bAZI\b/gi, '').trim();
@@ -1286,10 +1309,10 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
             rows.forEach(tr => {
                 let rowData = [];
                 let nameSpan = tr.querySelector('th.text-left span.text-dark');
-                let name = nameSpan ? nameSpan.innerText.trim() : "Necunoscut";
+                let name = nameSpan ? nameSpan.textContent.trim() : "Necunoscut";
                 rowData.push(`"${name}"`);
 
-                tr.querySelectorAll('input.student-note, input.student-evaluation').forEach(inp => {
+                tr.querySelectorAll('td:not(.er-empty-week) input').forEach(inp => {
                     rowData.push(`"${inp.value.trim()}"`);
                 });
                 
@@ -1322,14 +1345,21 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
         toggleBtn.className = 'upsc-btn';
         toggleBtn.innerHTML = '📋 Gestionare teme curriculum';
 
+        const getTopicEffectiveValue = (inp) => {
+            if (!inp) return '';
+            const val = (inp.value || '').trim();
+            if (val !== '' || inp.dataset.upscTouched === '1') return val;
+            return (inp.getAttribute('data-saved') || '').trim();
+        };
+
         const updateTopicsCounter = () => {
-            const allInputs = Array.from(document.querySelectorAll('input[wire\\:model="topic"]'));
+            const allInputs = Array.from(document.querySelectorAll(TOPIC_INPUT_SELECTOR));
             const total = allInputs.length;
             if (total === 0) {
                 toggleBtn.innerHTML = '📋 Gestionare teme curriculum';
                 return;
             }
-            const filled = allInputs.filter(inp => (inp.value || '').trim() !== '').length;
+            const filled = allInputs.filter(inp => getTopicEffectiveValue(inp) !== '').length;
             const isComplete = filled === total;
             toggleBtn.innerHTML = `📋 Gestionare teme curriculum <span class="upsc-topics-counter ${isComplete ? 'done' : ''}">${filled}/${total}</span>`;
         };
@@ -1363,14 +1393,19 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
         updateToolbarUI(showTopicsToolbar);
         updateTopicsCounter();
         setTimeout(updateTopicsCounter, 600);
+        setTimeout(updateTopicsCounter, 1500);
+        document.addEventListener('livewire:initialized', updateTopicsCounter);
+        document.addEventListener('livewire:init', updateTopicsCounter);
 
         document.addEventListener('input', (e) => {
-            if (e.target && e.target.matches && e.target.matches('input[wire\\:model="topic"]')) {
+            if (e.target && e.target.matches && e.target.matches(TOPIC_INPUT_SELECTOR)) {
+                e.target.dataset.upscTouched = '1';
                 updateTopicsCounter();
             }
         });
         document.addEventListener('change', (e) => {
-            if (e.target && e.target.matches && e.target.matches('input[wire\\:model="topic"]')) {
+            if (e.target && e.target.matches && e.target.matches(TOPIC_INPUT_SELECTOR)) {
+                e.target.dataset.upscTouched = '1';
                 updateTopicsCounter();
             }
         });
@@ -1401,24 +1436,25 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
 
             // 1. Mapăm input-urile la secțiuni (Teorie vs Seminar)
             const inputMappings = [];
-            let currentSection = 'A'; 
-            
-            const allRows = document.querySelectorAll('tr');
-            allRows.forEach(tr => {
-                const cells = tr.querySelectorAll('th, td');
-                cells.forEach(cell => {
-                    const text = cell.innerText.toUpperCase();
-                    const style = cell.getAttribute('style') || "";
-                    if (text.includes('SEMINAR') || style.includes('004080')) {
-                        currentSection = 'B';
-                    } 
-                    else if (text.includes('CURS') || text.includes('TEORIE') || style.includes('008000')) {
-                        currentSection = 'A';
+            const allTopicInputs = Array.from(document.querySelectorAll(TOPIC_INPUT_SELECTOR));
+            allTopicInputs.forEach(inp => {
+                const card = inp.closest('.er-topic-card');
+                const tbl = inp.closest('table');
+                let section = 'A';
+                if (card && card.classList.contains('ert-4')) {
+                    section = 'B';
+                } else if (card && card.classList.contains('ert-1')) {
+                    section = 'A';
+                } else if (tbl) {
+                    const theadText = (tbl.querySelector('thead')?.textContent || '').toUpperCase();
+                    const theadHtml = tbl.querySelector('thead')?.innerHTML || '';
+                    if (theadText.includes('SEMINAR') || theadHtml.includes('004080')) {
+                        section = 'B';
+                    } else if (theadText.includes('CURS') || theadText.includes('TEORIE') || theadHtml.includes('008000')) {
+                        section = 'A';
                     }
-                });
-                if (tr.querySelector('input[wire\\:model="topic"]')) {
-                    inputMappings.push(currentSection);
                 }
+                inputMappings.push(section);
             });
 
             if (inputMappings.length === 0) return showToast("❌ Nu am găsit câmpuri de tematică!");
@@ -1436,12 +1472,12 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
             // 2. Procesăm fiecare input folosind maparea salvată, completând DOAR câmpurile libere
             for (let i = 0; i < inputMappings.length; i++) {
                 const sectionOfInput = inputMappings[i];
-                const currentInputs = document.querySelectorAll('input[wire\\:model="topic"]');
+                const currentInputs = document.querySelectorAll(TOPIC_INPUT_SELECTOR);
                 const topicInput = currentInputs[i];
                 if (!topicInput) continue;
 
                 // Nu suprascriem niciodată temele deja completate
-                if ((topicInput.value || '').trim() !== '') {
+                if (getTopicEffectiveValue(topicInput) !== '') {
                     skippedFilled++;
                     continue;
                 }
@@ -1455,10 +1491,13 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
 
                 if (theme) {
                     topicInput.value = theme;
+                    topicInput.dataset.upscTouched = '1';
                     topicInput.dispatchEvent(new window.Event('input', { bubbles: true }));
+                    topicInput.dispatchEvent(new window.Event('change', { bubbles: true }));
+                    await new Promise(r => setTimeout(r, 220));
                     
                     const parentTr = topicInput.closest('tr');
-                    const saveBtn = parentTr.querySelector('input[type="submit"][value="Salvare"]');
+                    const saveBtn = parentTr ? parentTr.querySelector('input[type="submit"][value="Salvare"]') : null;
                     if (saveBtn) { 
                         saveBtn.click(); 
                         totalSaved++; 
@@ -1478,8 +1517,8 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
         });
 
         document.getElementById('btn-copy-topics').addEventListener('click', () => {
-            const topicInputs = Array.from(document.querySelectorAll('input[wire\\:model="topic"]'));
-            const topics = topicInputs.map(inp => inp.value);
+            const topicInputs = Array.from(document.querySelectorAll(TOPIC_INPUT_SELECTOR));
+            const topics = topicInputs.map(inp => getTopicEffectiveValue(inp));
             if (topics.length === 0) return alert("Nu am găsit nicio temă pe această pagină.");
             localStorage.setItem('upsc_saved_topics', JSON.stringify(topics));
             alert(`S-au copiat ${topics.length} teme în memorie. Poți merge în alt tab să le lipești.`);
@@ -1489,7 +1528,7 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
             const savedTopics = JSON.parse(localStorage.getItem('upsc_saved_topics') || '[]');
             if (savedTopics.length === 0) return alert("Nu există teme copiate în memorie.");
             
-            const totalInputs = document.querySelectorAll('input[wire\\:model="topic"]').length;
+            const totalInputs = document.querySelectorAll(TOPIC_INPUT_SELECTOR).length;
             if (totalInputs === 0) return alert("Această grupă nu are rânduri pentru tematici adăugate.");
             
             if (!confirm(`Lipim ${savedTopics.length} teme în locurile libere? Nu apăsa pe nimic pe durata procesului!`)) return;
@@ -1497,16 +1536,19 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
             let pastedCount = 0;
             for (let i = 0; i < totalInputs; i++) {
                 if (savedTopics[i] && savedTopics[i].trim() !== '') {
-                    let currentInput = document.querySelectorAll('input[wire\\:model="topic"]')[i];
+                    let currentInput = document.querySelectorAll(TOPIC_INPUT_SELECTOR)[i];
                     if (!currentInput) continue;
 
                     // Completăm doar câmpurile libere, fără a suprascrie temele deja introduse
-                    if ((currentInput.value || '').trim() === '') {
+                    if (getTopicEffectiveValue(currentInput) === '') {
                         currentInput.value = savedTopics[i];
+                        currentInput.dataset.upscTouched = '1';
                         currentInput.dispatchEvent(new window.Event('input', { bubbles: true }));
+                        currentInput.dispatchEvent(new window.Event('change', { bubbles: true }));
+                        await new Promise(r => setTimeout(r, 220));
                         
-                        let saveBtn = currentInput.closest('tr').querySelector('input[type="submit"][value="Salvare"]');
-                        if (saveBtn) { saveBtn.click(); pastedCount++; await new Promise(r => setTimeout(r, 200)); await waitForLivewire(); }
+                        let saveBtn = currentInput.closest('tr')?.querySelector('input[type="submit"][value="Salvare"]');
+                        if (saveBtn) { saveBtn.click(); pastedCount++; await new Promise(r => setTimeout(r, 250)); await waitForLivewire(); }
                     }
                 }
             }
@@ -1586,6 +1628,9 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
         const maxLessonCol = Math.max(1, totalCols - 7);
 
         for (let colIdx = 1; colIdx < maxLessonCol; colIdx++) {
+            const th = headerCells[colIdx];
+            if (!th || th.classList.contains('er-empty-week')) continue;
+
             // Obținem data coloanei din primul rând care conține un input cu data-date
             let colDate = null;
             for (let r = 0; r < Math.min(tbodyRows.length, 5); r++) {
@@ -1597,15 +1642,12 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
                 }
             }
 
-            // Fallback dacă nu a fost găsit în tbody: căutăm în header wire:initial-data
-            if (!colDate && headerCells[colIdx]) {
-                const headerHtml = headerCells[colIdx].innerHTML;
+            // Fallback dacă nu a fost găsit în tbody: căutăm în header wire:snapshot / wire:initial-data
+            if (!colDate && th) {
+                const headerHtml = th.innerHTML;
                 const match = headerHtml.match(/["']date["']\s*:\s*["'](\d{4}-\d{2}-\d{2})["']/);
                 if (match) colDate = match[1];
             }
-
-            const th = headerCells[colIdx];
-            if (!th) continue;
 
             // Curățăm clasele vechi de pe header
             th.classList.remove('col-past', 'col-today', 'col-last-past');
@@ -1741,7 +1783,7 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
         });
     }, { passive: true });
     document.addEventListener('focusin', e => {
-        if (e.target.matches('#eregister input, input[wire\\:model="topic"]')) {
+        if (e.target.matches(`#eregister input, ${TOPIC_INPUT_SELECTOR}`)) {
             document.getElementById('eregister')?.classList.add('disable-hover');
             document.querySelectorAll('.hovered-col, .col-hover').forEach(el => {
                 el.classList.remove('hovered-col');
@@ -1765,7 +1807,7 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
     });
 
     document.addEventListener('focusout', e => {
-        if (e.target.matches('#eregister input, input[wire\\:model="topic"]')) {
+        if (e.target.matches(`#eregister input, ${TOPIC_INPUT_SELECTOR}`)) {
             setTimeout(() => {
                 if (!document.activeElement || !document.activeElement.closest('#eregister')) {
                     document.querySelectorAll('.focused-row').forEach(el => el.classList.remove('focused-row'));
@@ -1849,7 +1891,8 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
             const baseUrl = getRegisterBaseUrl();
             $('#eregister').load(`${baseUrl}/${registerId} #eregister > table`, function () {
                 runAllDecorations();
-                if ($('.card-body').unblock) $('.card-body').unblock();
+                const $cardBody = getRegisterCardBody();
+                if ($cardBody && $cardBody.unblock) $cardBody.unblock();
             });
         } else {
             if (window.toastr) {
@@ -1873,10 +1916,11 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
 
         for (let colIdx = 1; colIdx < maxLessonCol; colIdx++) {
             const th = headerCells[colIdx];
-            if (!th) continue;
+            if (!th || th.classList.contains('er-empty-week')) continue;
 
-            const isDateCol = th.innerText.match(/\d{1,2}\s+[a-z]{3}/i) || 
-                              th.innerText.match(/\d{1,2}[\.\/]\d{1,2}/) || 
+            const thText = (th.textContent || '').replace(/\s+/g, ' ').trim();
+            const isDateCol = thText.match(/\d{1,2}\s+[a-z]{3}/i) || 
+                              thText.match(/\d{1,2}[\.\/]\d{1,2}/) || 
                               th.querySelector('span[style*="color"]');
             if (!isDateCol) continue;
 
@@ -1943,7 +1987,7 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
                     bulkBtn.innerHTML = '⏳ ...';
                     bulkBtn.disabled = true;
 
-                    const cleanDate = th.innerText.replace(/AZI/g, '').replace(/⚡ a/g, '').replace(/Sigur\?\s*⚡?/g, '').trim().split('\n')[0];
+                    const cleanDate = (th.textContent || '').replace(/AZI/g, '').replace(/⚡\s*a/g, '').replace(/Sigur\?\s*⚡?/g, '').replace(/\s+/g, ' ').trim();
                     try {
                         await fillAbsencesForColumn(colIdx, cleanDate);
                     } finally {
@@ -2029,8 +2073,9 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
 
     document.addEventListener('dblclick', async function(e) {
         let th = e.target.closest('th');
-        if (th && th.closest('thead')) {
-            const isDateCol = th.innerText.match(/\d{1,2}\s+[a-z]{3}/i) || th.querySelector('span[style*="color"]');
+        if (th && th.closest('thead') && !th.classList.contains('er-empty-week')) {
+            const thText = (th.textContent || '').replace(/\s+/g, ' ').trim();
+            const isDateCol = thText.match(/\d{1,2}\s+[a-z]{3}/i) || th.querySelector('span[style*="color"]');
             if (!isDateCol) return;
 
             const rowCells = Array.from(th.parentNode.children);
@@ -2061,7 +2106,7 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
     }
 
     const inputsSelector = 'input.student-note, input.student-evaluation';
-    const topicSelector = 'input[wire\\:model="topic"]';
+    const topicSelector = TOPIC_INPUT_SELECTOR;
 
     function patchEvaluationPopupAndValidation() {
         if (typeof window.getInputEvaluationValue === 'function' && !window.getInputEvaluationValue.isPatched) {
@@ -2256,7 +2301,8 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
             const baseUrl = getRegisterBaseUrl();
             $('#eregister').load(`${baseUrl}/${registerId} #eregister > table`, function() {
                 runAllDecorations();
-                if ($('.card-body').unblock) $('.card-body').unblock();
+                const $cardBody = getRegisterCardBody();
+                if ($cardBody && $cardBody.unblock) $cardBody.unblock();
             });
         } else {
             showToast("⚠️ Nicio notă sau absență validă (1-10, 'a', 'b', 'm') nu a putut fi extrasă.", 4000);
@@ -2270,18 +2316,26 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
 
         if (e.target.matches(topicSelector)) {
             const currentTopicInput = e.target; const currentRow = currentTopicInput.closest('tr');
+            const currentTable = currentRow ? currentRow.closest('table') : null;
+            const visibleTopicInputs = currentTable
+                ? Array.from(currentTable.querySelectorAll(topicSelector)).filter(inp => inp.offsetParent !== null)
+                : [];
+            const curTopicIdx = visibleTopicInputs.indexOf(currentTopicInput);
             if (key === 'tab' || key === 'arrowdown') {
-                e.preventDefault(); const nextRow = currentRow.nextElementSibling;
+                e.preventDefault();
+                const nextInputEl = (curTopicIdx >= 0 && curTopicIdx + 1 < visibleTopicInputs.length) ? visibleTopicInputs[curTopicIdx + 1] : null;
+                const nextRow = nextInputEl ? nextInputEl.closest('tr') : currentRow.nextElementSibling;
                 const saveBtn = currentRow.querySelector('input[type="submit"][value="Salvare"]');
                 if (saveBtn) saveBtn.click();
                 if (nextRow) {
                     const wireId = nextRow.getAttribute('wire:id');
-                    if (wireId) enforcePersistentFocus(`tr[wire\\:id="${wireId}"] input[wire\\:model="topic"]`);
-                    else { const nextInput = nextRow.querySelector(topicSelector); if (nextInput) setTimeout(() => nextInput.focus(), 100); }
+                    if (wireId) enforcePersistentFocus(`tr[wire\\:id="${wireId}"] input[data-er-field="topic"], tr[wire\\:id="${wireId}"] input[wire\\:model\\.live="topic"], tr[wire\\:id="${wireId}"] input[wire\\:model="topic"]`);
+                    else if (nextInputEl) setTimeout(() => nextInputEl.focus(), 100);
                 }
             } else if (key === 'arrowup' || (key === 'tab' && e.shiftKey)) {
-                e.preventDefault(); const prevRow = currentRow.previousElementSibling;
-                if (prevRow) { const prevInput = prevRow.querySelector(topicSelector); if (prevInput) { prevInput.focus(); prevInput.select(); } }
+                e.preventDefault();
+                const prevInput = (curTopicIdx > 0) ? visibleTopicInputs[curTopicIdx - 1] : currentRow.previousElementSibling?.querySelector(topicSelector);
+                if (prevInput) { prevInput.focus(); prevInput.select(); }
             }
             return;
         }
@@ -2379,29 +2433,34 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
                         type: 'POST',
                         data: data,
                         beforeSend: function () {
-                            $('.card-body').block({
-                                message: '<div class="custom-loader"></div>',
-                                overlayCSS: {backgroundColor: "#fff"},
-                                css: {backgroundColor: "transparent", border: "none"},
-                            });
+                            const $cardBody = getRegisterCardBody();
+                            if ($cardBody && $cardBody.block) {
+                                $cardBody.block({
+                                    message: '<div class="custom-loader"></div>',
+                                    overlayCSS: {backgroundColor: "#fff"},
+                                    css: {backgroundColor: "transparent", border: "none"},
+                                });
+                            }
                         },
                         success: function(response) {
                             console.log(response);
+                            const $cardBody = getRegisterCardBody();
                             if (response.type == 'success') {
                                 toastr.success(response.message, 'Success', {progressBar: true});
                                 $('#eregister').load(`${baseUrl}/${registerId} #eregister > table`, function () {
                                     noteData.removeClass('border-primary border-danger');
-                                    $('.card-body').unblock();
+                                    if ($cardBody && $cardBody.unblock) $cardBody.unblock();
                                 });
                             } else {
                                 toastr.warning(response.message, 'Warning', {progressBar: true});
-                                $('.card-body').unblock();
+                                if ($cardBody && $cardBody.unblock) $cardBody.unblock();
                             }
                         },
                         error: function (e) {
+                            const $cardBody = getRegisterCardBody();
                             if (e.status === 419 && window.toastr) {
                                 toastr.error('Sesiunea SIMU a expirat! Te rugăm să reîmprospătezi pagina (F5).', 'Sesiune Expirată', {progressBar: true});
-                                $('.card-body').unblock();
+                                if ($cardBody && $cardBody.unblock) $cardBody.unblock();
                                 return;
                             }
                             if (e.status === 404 || e.status === 405) {
@@ -2416,7 +2475,7 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
                             } catch(err) {
                                 toastr.error('Eroare la ștergerea notei.', 'Error', {progressBar: true});
                             }
-                            $('.card-body').unblock();
+                            if ($cardBody && $cardBody.unblock) $cardBody.unblock();
                         }
                     });
                 } else {
@@ -2476,8 +2535,9 @@ Asigură-te că numele studenților sunt extrase complet și corect.</p>
 
                                 if (window.jQuery) {
                                     $('#keyboardEvaluationsPopup').addClass('d-none');
-                                    if ($('.card-body').length) {
-                                        $('.card-body').block({
+                                    const $cardBody = getRegisterCardBody();
+                                    if ($cardBody && $cardBody.length && $cardBody.block) {
+                                        $cardBody.block({
                                             message: '<div class="custom-loader"></div>',
                                             overlayCSS: { backgroundColor: "#fff" },
                                             css: { backgroundColor: "transparent", border: "none" }
